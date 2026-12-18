@@ -1,0 +1,74 @@
+{
+    "input_mineru_batch_test_pack_gpt/input_test/01_valid_table.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:56+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:57+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:57+00:00",
+        "last_error": "FileNotFoundError: Model repo MinerU-4_models_onnx is not ready under C:\\Users\\samimahmood\\.mineru\\models\\MinerU-4_models_onnx; missing or invalid: OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx. Run: mineru-kit models download MinerU-4_models_onnx to repair files or completion markers.",
+        "run_folder": null,
+        "excel_path": null
+    },
+    "input_mineru_batch_test_pack_gpt/input_test/02_corrupt_pdf.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:58+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:58+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:58+00:00",
+        "last_error": "InvalidRequestError: Failed to load document (PDFium: Data format error).",
+        "run_folder": null,
+        "excel_path": null
+    },
+    "input_mineru_batch_test_pack_gpt/input_test/03_valid_after_pdf_error.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:58+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:58+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:58+00:00",
+        "last_error": "FileNotFoundError: Model repo MinerU-4_models_onnx is not ready under C:\\Users\\samimahmood\\.mineru\\models\\MinerU-4_models_onnx; missing or invalid: OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx. Run: mineru-kit models download MinerU-4_models_onnx to repair files or completion markers.",
+        "run_folder": null,
+        "excel_path": null
+    },
+    "input_mineru_batch_test_pack_gpt/input_test/04_inject_excel_error.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:58+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:58+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:58+00:00",
+        "last_error": "FileNotFoundError: Model repo MinerU-4_models_onnx is not ready under C:\\Users\\samimahmood\\.mineru\\models\\MinerU-4_models_onnx; missing or invalid: OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx. Run: mineru-kit models download MinerU-4_models_onnx to repair files or completion markers.",
+        "run_folder": null,
+        "excel_path": null
+    },
+    "input_mineru_batch_test_pack_gpt/input_test/05_valid_after_excel_error.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:58+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:58+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:58+00:00",
+        "last_error": "FileNotFoundError: Model repo MinerU-4_models_onnx is not ready under C:\\Users\\samimahmood\\.mineru\\models\\MinerU-4_models_onnx; missing or invalid: OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx. Run: mineru-kit models download MinerU-4_models_onnx to repair files or completion markers.",
+        "run_folder": null,
+        "excel_path": null
+    },
+    "input_mineru_batch_test_pack_gpt/input_test/06_text_only.pdf": {
+        "extraction": "failed",
+        "extraction_started_at": "2026-12-16T11:24:58+00:00",
+        "extraction_ended_at": "2026-12-16T11:24:58+00:00",
+        "excel": "pending",
+        "excel_started_at": null,
+        "excel_ended_at": null,
+        "last_updated_at": "2026-12-16T11:24:58+00:00",
+        "last_error": "FileNotFoundError: Model repo MinerU-4_models_onnx is not ready under C:\\Users\\samimahmood\\.mineru\\models\\MinerU-4_models_onnx; missing or invalid: OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx. Run: mineru-kit models download MinerU-4_models_onnx to repair files or completion markers.",
+        "run_folder": null,
+        "excel_path": null
+    }
+}

@@ -1,0 +1,926 @@
+2026-12-15 11:48:30,193 - INFO - Batch started | PDFs found: 6
+2026-12-15 11:48:30,193 - INFO - Started PDF 1/6: input_mineru_batch_test_pack_gpt/input_test/01_valid_table.pdf
+2026-12-15 11:48:40,542 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/01_valid_table.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 83, in parse
+    middle_json, _ = self._run_analysis(prepared)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 119, in _run_analysis
+    return doc_analyze(
+        prepared.file_bytes,
+    ...<7 lines>...
+        source_properties=prepared.source_properties,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analyze.py", line 53, in doc_analyze
+    result = analyze_pdf(
+        file_bytes,
+    ...<3 lines>...
+        vlm_config=vlm_config,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 98, in analyze_pdf
+    _prepare_analysis(state, file_bytes, effort, parse_mode, vlm_config)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 67, in _prepare_analysis
+    state.hybrid_model = HybridLocalModelContextSingleton().get_model()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 393, in get_model
+    return get_local_model(self._models, decision, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 391, in initialize
+    return HybridLocalModelContext(device=decision.model_device, small_backend=decision.backend)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 454, in __init__
+    self.ocr_model = self.get_ocr_model()
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 501, in get_ocr_model
+    return self._get_atom_model(
+           ~~~~~~~~~~~~~~~~~~~~^
+        small_backend=self.small_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        enable_merge_det_boxes=enable_merge_det_boxes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 462, in _get_atom_model
+    return self.atom_model_manager.get_atom_model(atom_model_name=atom_model_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 258, in get_atom_model
+    return get_local_model(self._models, key, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 256, in initialize
+    return atom_model_init(model_name=atom_model_name, **kwargs)
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 270, in atom_model_init
+    return _create_atom_model(model_name, **{**kwargs, "small_backend": decision.backend, "device": decision.model_device})
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 324, in _create_atom_model
+    det_model_path=str(detector.ensure()),
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 72, in ensure
+    download_model_files(self.repo, [self], source=source, reuse_ready=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 641, in download_model_files
+    files = _snapshot_download(resolved_source, repo, _path_patterns(relative_paths))
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 294, in _snapshot_download
+    revision = ms_model_revision(repo_id)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 152, in ms_model_revision
+    with requests.get(
+         ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<3 lines>...
+        timeout=(5, 30),
+        ^^^^^^^^^^^^^^^^
+    ) as response:
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+2026-12-15 11:48:40,669 - INFO - Started PDF 2/6: input_mineru_batch_test_pack_gpt/input_test/02_corrupt_pdf.pdf
+2026-12-15 11:48:40,686 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/02_corrupt_pdf.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 246, in _maybe_adjust_pdf_bytes
+    page_count = doc.page_count
+                 ^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\docvortex\document\pdf\_document.py", line 494, in page_count
+    return len(self._pdf_doc)
+               ^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\docvortex\document\pdf\_document.py", line 949, in _pdf_doc
+    pdf_doc = pdfium.PdfDocument(self._pdf_bytes)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\pypdfium2\_helpers\document.py", line 76, in __init__
+    self.raw, to_hold, to_close = _open_pdf(self._input, self._password, self._autoclose)
+                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\pypdfium2\_helpers\document.py", line 591, in _open_pdf
+    raise PdfiumError(f"Failed to load document (PDFium: {pdfium_i.ErrorToStr.get(err_code)}).", err_code=err_code)
+pypdfium2._helpers.misc.PdfiumError: Failed to load document (PDFium: Data format error).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 81, in parse
+    prepared = self._prepare_input(path, page_range, source_context)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 213, in _prepare_input
+    file_bytes, retained_page_indices, broken_page_indices = self._maybe_adjust_pdf_bytes(
+                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        file_bytes,
+        ^^^^^^^^^^^
+        suffix,
+        ^^^^^^^
+        page_range,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 252, in _maybe_adjust_pdf_bytes
+    raise InvalidRequestError("file_corrupted", str(exc), "input") from exc
+mineru.errors.InvalidRequestError: Failed to load document (PDFium: Data format error).
+2026-12-15 11:48:40,710 - INFO - Started PDF 3/6: input_mineru_batch_test_pack_gpt/input_test/03_valid_after_pdf_error.pdf
+2026-12-15 11:48:41,014 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/03_valid_after_pdf_error.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 83, in parse
+    middle_json, _ = self._run_analysis(prepared)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 119, in _run_analysis
+    return doc_analyze(
+        prepared.file_bytes,
+    ...<7 lines>...
+        source_properties=prepared.source_properties,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analyze.py", line 53, in doc_analyze
+    result = analyze_pdf(
+        file_bytes,
+    ...<3 lines>...
+        vlm_config=vlm_config,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 98, in analyze_pdf
+    _prepare_analysis(state, file_bytes, effort, parse_mode, vlm_config)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 67, in _prepare_analysis
+    state.hybrid_model = HybridLocalModelContextSingleton().get_model()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 393, in get_model
+    return get_local_model(self._models, decision, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 391, in initialize
+    return HybridLocalModelContext(device=decision.model_device, small_backend=decision.backend)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 454, in __init__
+    self.ocr_model = self.get_ocr_model()
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 501, in get_ocr_model
+    return self._get_atom_model(
+           ~~~~~~~~~~~~~~~~~~~~^
+        small_backend=self.small_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        enable_merge_det_boxes=enable_merge_det_boxes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 462, in _get_atom_model
+    return self.atom_model_manager.get_atom_model(atom_model_name=atom_model_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 258, in get_atom_model
+    return get_local_model(self._models, key, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 256, in initialize
+    return atom_model_init(model_name=atom_model_name, **kwargs)
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 270, in atom_model_init
+    return _create_atom_model(model_name, **{**kwargs, "small_backend": decision.backend, "device": decision.model_device})
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 324, in _create_atom_model
+    det_model_path=str(detector.ensure()),
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 72, in ensure
+    download_model_files(self.repo, [self], source=source, reuse_ready=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 641, in download_model_files
+    files = _snapshot_download(resolved_source, repo, _path_patterns(relative_paths))
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 294, in _snapshot_download
+    revision = ms_model_revision(repo_id)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 152, in ms_model_revision
+    with requests.get(
+         ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<3 lines>...
+        timeout=(5, 30),
+        ^^^^^^^^^^^^^^^^
+    ) as response:
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+2026-12-15 11:48:41,021 - INFO - Started PDF 4/6: input_mineru_batch_test_pack_gpt/input_test/04_inject_excel_error.pdf
+2026-12-15 11:48:41,434 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/04_inject_excel_error.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 83, in parse
+    middle_json, _ = self._run_analysis(prepared)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 119, in _run_analysis
+    return doc_analyze(
+        prepared.file_bytes,
+    ...<7 lines>...
+        source_properties=prepared.source_properties,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analyze.py", line 53, in doc_analyze
+    result = analyze_pdf(
+        file_bytes,
+    ...<3 lines>...
+        vlm_config=vlm_config,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 98, in analyze_pdf
+    _prepare_analysis(state, file_bytes, effort, parse_mode, vlm_config)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 67, in _prepare_analysis
+    state.hybrid_model = HybridLocalModelContextSingleton().get_model()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 393, in get_model
+    return get_local_model(self._models, decision, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 391, in initialize
+    return HybridLocalModelContext(device=decision.model_device, small_backend=decision.backend)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 454, in __init__
+    self.ocr_model = self.get_ocr_model()
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 501, in get_ocr_model
+    return self._get_atom_model(
+           ~~~~~~~~~~~~~~~~~~~~^
+        small_backend=self.small_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        enable_merge_det_boxes=enable_merge_det_boxes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 462, in _get_atom_model
+    return self.atom_model_manager.get_atom_model(atom_model_name=atom_model_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 258, in get_atom_model
+    return get_local_model(self._models, key, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 256, in initialize
+    return atom_model_init(model_name=atom_model_name, **kwargs)
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 270, in atom_model_init
+    return _create_atom_model(model_name, **{**kwargs, "small_backend": decision.backend, "device": decision.model_device})
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 324, in _create_atom_model
+    det_model_path=str(detector.ensure()),
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 72, in ensure
+    download_model_files(self.repo, [self], source=source, reuse_ready=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 641, in download_model_files
+    files = _snapshot_download(resolved_source, repo, _path_patterns(relative_paths))
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 294, in _snapshot_download
+    revision = ms_model_revision(repo_id)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 152, in ms_model_revision
+    with requests.get(
+         ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<3 lines>...
+        timeout=(5, 30),
+        ^^^^^^^^^^^^^^^^
+    ) as response:
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+2026-12-15 11:48:41,440 - INFO - Started PDF 5/6: input_mineru_batch_test_pack_gpt/input_test/05_valid_after_excel_error.pdf
+2026-12-15 11:48:41,779 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/05_valid_after_excel_error.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 83, in parse
+    middle_json, _ = self._run_analysis(prepared)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 119, in _run_analysis
+    return doc_analyze(
+        prepared.file_bytes,
+    ...<7 lines>...
+        source_properties=prepared.source_properties,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analyze.py", line 53, in doc_analyze
+    result = analyze_pdf(
+        file_bytes,
+    ...<3 lines>...
+        vlm_config=vlm_config,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 98, in analyze_pdf
+    _prepare_analysis(state, file_bytes, effort, parse_mode, vlm_config)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 67, in _prepare_analysis
+    state.hybrid_model = HybridLocalModelContextSingleton().get_model()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 393, in get_model
+    return get_local_model(self._models, decision, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 391, in initialize
+    return HybridLocalModelContext(device=decision.model_device, small_backend=decision.backend)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 454, in __init__
+    self.ocr_model = self.get_ocr_model()
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 501, in get_ocr_model
+    return self._get_atom_model(
+           ~~~~~~~~~~~~~~~~~~~~^
+        small_backend=self.small_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        enable_merge_det_boxes=enable_merge_det_boxes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 462, in _get_atom_model
+    return self.atom_model_manager.get_atom_model(atom_model_name=atom_model_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 258, in get_atom_model
+    return get_local_model(self._models, key, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 256, in initialize
+    return atom_model_init(model_name=atom_model_name, **kwargs)
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 270, in atom_model_init
+    return _create_atom_model(model_name, **{**kwargs, "small_backend": decision.backend, "device": decision.model_device})
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 324, in _create_atom_model
+    det_model_path=str(detector.ensure()),
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 72, in ensure
+    download_model_files(self.repo, [self], source=source, reuse_ready=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 641, in download_model_files
+    files = _snapshot_download(resolved_source, repo, _path_patterns(relative_paths))
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 294, in _snapshot_download
+    revision = ms_model_revision(repo_id)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 152, in ms_model_revision
+    with requests.get(
+         ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<3 lines>...
+        timeout=(5, 30),
+        ^^^^^^^^^^^^^^^^
+    ) as response:
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+2026-12-15 11:48:41,788 - INFO - Started PDF 6/6: input_mineru_batch_test_pack_gpt/input_test/06_text_only.pdf
+2026-12-15 11:48:42,230 - ERROR - Failed PDF: input_mineru_batch_test_pack_gpt/input_test/06_text_only.pdf | Stage: extraction
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\main.py", line 121, in main
+    run_folder = extract_pdf(input_pdf=pdf_path, tier=TIER, ocr_mode=OCR_MODE)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\pdf_extraction.py", line 70, in extract_pdf
+    result = parse(str(pdf_path), tier=tier, ocr_mode=ocr_mode)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\__init__.py", line 42, in parse
+    return parser.parse(path, page_range=page_range, source_context=source_context)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 83, in parse
+    middle_json, _ = self._run_analysis(prepared)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\parser\mineru_parser.py", line 119, in _run_analysis
+    return doc_analyze(
+        prepared.file_bytes,
+    ...<7 lines>...
+        source_properties=prepared.source_properties,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analyze.py", line 53, in doc_analyze
+    result = analyze_pdf(
+        file_bytes,
+    ...<3 lines>...
+        vlm_config=vlm_config,
+    )
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 98, in analyze_pdf
+    _prepare_analysis(state, file_bytes, effort, parse_mode, vlm_config)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\backend\analysis\pdf\pipeline.py", line 67, in _prepare_analysis
+    state.hybrid_model = HybridLocalModelContextSingleton().get_model()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 393, in get_model
+    return get_local_model(self._models, decision, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 391, in initialize
+    return HybridLocalModelContext(device=decision.model_device, small_backend=decision.backend)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 454, in __init__
+    self.ocr_model = self.get_ocr_model()
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 501, in get_ocr_model
+    return self._get_atom_model(
+           ~~~~~~~~~~~~~~~~~~~~^
+        small_backend=self.small_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        enable_merge_det_boxes=enable_merge_det_boxes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 462, in _get_atom_model
+    return self.atom_model_manager.get_atom_model(atom_model_name=atom_model_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 258, in get_atom_model
+    return get_local_model(self._models, key, initialize)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\local_cache.py", line 82, in get_local_model
+    resource.value = factory()
+                     ~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 256, in initialize
+    return atom_model_init(model_name=atom_model_name, **kwargs)
+  File "C:\Users\samimahmood\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 270, in atom_model_init
+    return _create_atom_model(model_name, **{**kwargs, "small_backend": decision.backend, "device": decision.model_device})
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\runtime\hybrid.py", line 324, in _create_atom_model
+    det_model_path=str(detector.ensure()),
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 72, in ensure
+    download_model_files(self.repo, [self], source=source, reuse_ready=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 641, in download_model_files
+    files = _snapshot_download(resolved_source, repo, _path_patterns(relative_paths))
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 294, in _snapshot_download
+    revision = ms_model_revision(repo_id)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\mineru\model\download.py", line 152, in ms_model_revision
+    with requests.get(
+         ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<3 lines>...
+        timeout=(5, 30),
+        ^^^^^^^^^^^^^^^^
+    ) as response:
+    ^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\samimahmood\Downloads\016.S106_PDF_to_Excel\.venv\Lib\site-packages\requests\adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='modelscope.cn', port=443): Max retries exceeded with url: /api/v1/models/OpenDataLab/MinerU-4_models_onnx/repo/files?Revision=master&Recursive=False (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)')))
+2026-12-15 11:48:42,238 - INFO - Batch finished
